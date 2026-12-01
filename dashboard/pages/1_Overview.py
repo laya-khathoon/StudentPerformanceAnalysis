@@ -83,7 +83,7 @@ fig = px.bar(
 fig.update_layout(
     paper_bgcolor="rgba(0,0,0,0)",
     plot_bgcolor="rgba(0,0,0,0)",
-    font=dict(color="#E6E8EB", family="Inter"),
+    font=dict(color="#E6E8EB", family="IBM Plex Sans"),
     title_font=dict(color="#FFFFFF", size=18),
     coloraxis_showscale=False,
     margin=dict(l=20, r=20, t=60, b=20)

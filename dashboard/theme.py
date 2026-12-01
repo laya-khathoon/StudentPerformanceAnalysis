@@ -18,7 +18,7 @@ THEME = {
 
 def to_css():
     return """
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap');
 
     :root {
         --page-bg: #171C22;
@@ -41,7 +41,7 @@ def to_css():
     [data-testid="stMainBlockContainer"] {
         background: #171C22 !important;
         color: #E6E8EB !important;
-        font-family: 'Inter', sans-serif !important;
+        font-family: 'IBM Plex Sans', sans-serif !important;
     }
 
     .main .block-container {
@@ -50,7 +50,6 @@ def to_css():
         background: #1E252D !important;
         border: 1px solid rgba(255,255,255,0.10);
         border-radius: 28px;
-        box-shadow: 0 25px 70px rgba(0,0,0,0.25);
         min-height: 94vh;
     }
 
@@ -65,9 +64,9 @@ def to_css():
 
     h1, h2, h3, h4 {
         color: #F1F3F5 !important;
-        font-family: 'Poppins', sans-serif !important;
+        font-family: 'IBM Plex Sans', sans-serif !important;
         font-weight: 600 !important;
-        letter-spacing: -0.035em;
+        letter-spacing: -0.02em;
     }
 
     p, li, label, span,
@@ -108,13 +107,9 @@ def to_css():
         display: flex;
         flex-direction: column;
         justify-content: center;
-        background:
-            radial-gradient(circle at 80% 30%, rgba(127,168,138,0.20), transparent 35%),
-            radial-gradient(circle at 20% 10%, #3A424C, transparent 60%),
-            linear-gradient(135deg, #29323D, #1E252D);
+        background: #29323D;
         border: 1px solid rgba(255,255,255,0.14);
         border-radius: 28px;
-        box-shadow: 0 25px 65px rgba(0,0,0,0.30);
     }
 
     .colbo-eyebrow {
@@ -127,10 +122,10 @@ def to_css():
 
     .colbo-hero-title {
         color: #F1F3F5;
-        font-family: 'Poppins', sans-serif;
-        font-size: clamp(2.5rem, 6vw, 5rem);
+        font-family: 'IBM Plex Sans', sans-serif;
+        font-size: clamp(2rem, 4vw, 3.5rem);
         font-weight: 700;
-        letter-spacing: -0.05em;
+        letter-spacing: -0.02em;
         line-height: 1.05;
         margin-bottom: 1.2rem;
     }
@@ -145,10 +140,9 @@ def to_css():
     .colbo-card {
         min-height: 190px;
         padding: 2rem;
-        background: radial-gradient(circle at 70% 0%, #3A424C, #29323D 75%);
+        background: #29323D;
         border: 1px solid rgba(255,255,255,0.14);
         border-radius: 24px;
-        box-shadow: 0 20px 50px rgba(0,0,0,0.25);
     }
 
     .colbo-card-label {
@@ -161,7 +155,7 @@ def to_css():
 
     .colbo-card-title {
         color: #F1F3F5;
-        font-family: 'Poppins', sans-serif;
+        font-family: 'IBM Plex Sans', sans-serif;
         font-size: 1.4rem;
         font-weight: 600;
         margin-bottom: 0.8rem;
@@ -174,11 +168,10 @@ def to_css():
     }
 
     [data-testid="stMetric"] {
-        background: radial-gradient(circle at 80% 0%, #3A424C, #29323D 75%);
+        background: #29323D;
         border: 1px solid rgba(255,255,255,0.13);
         border-radius: 20px;
         padding: 1.4rem;
-        box-shadow: 0 15px 35px rgba(0,0,0,0.20);
     }
 
     [data-testid="stMetricLabel"],
@@ -189,7 +182,7 @@ def to_css():
     [data-testid="stMetricValue"],
     [data-testid="stMetricValue"] * {
         color: #F1F3F5 !important;
-        font-family: 'Poppins', sans-serif;
+        font-family: 'IBM Plex Sans', sans-serif;
     }
 
     [data-testid="stPlotlyChart"] {
@@ -294,7 +287,6 @@ def render_hero(title, subtitle="", eyebrow="STUDENT PERFORMANCE EXPLORER"):
     st.markdown(
         f"""
         <section class="colbo-hero">
-            <div class="colbo-eyebrow">{escape(str(eyebrow))}</div>
             <div class="colbo-hero-title">{escape(str(title))}</div>
             <div class="colbo-hero-subtitle">{escape(str(subtitle))}</div>
         </section>
@@ -306,7 +298,6 @@ def render_glass_card(title, description="", label="ACADEMIC WORKSPACE"):
     st.markdown(
         f"""
         <section class="colbo-card">
-            <div class="colbo-card-label">{escape(str(label))}</div>
             <div class="colbo-card-title">{escape(str(title))}</div>
             <div class="colbo-card-description">{escape(str(description))}</div>
         </section>

@@ -101,7 +101,7 @@ try:
             template="plotly_dark",
             paper_bgcolor="rgba(0,0,0,0)",
             plot_bgcolor="rgba(0,0,0,0)",
-            font=dict(color="#E6E8EB", family="Inter"),
+            font=dict(color="#E6E8EB", family="IBM Plex Sans"),
             title_font=dict(color="#FFFFFF", size=17),
             margin=dict(l=20, r=20, t=60, b=20),
             legend_title_font=dict(color="#E6E8EB")

@@ -21,9 +21,8 @@ math_df = pd.read_csv(DATA_DIR / "student-mat.csv", sep=";")
 por_df = pd.read_csv(DATA_DIR / "student-por.csv", sep=";")
 
 render_hero(
-    "Every Student Has a Story.",
-    "An intelligent academic analysis platform to understand student performance, explore learning patterns and identify students who may need academic support.",
-    "SCHOOL PERFORMANCE INTELLIGENCE"
+    "Student performance across 1,044 records",
+    "Explore grades in Mathematics and Portuguese, compare learning patterns and identify students who may need academic support.",
 )
 
 # Main statistics
@@ -82,7 +81,7 @@ fig.update_layout(
     template="plotly_dark",
     paper_bgcolor="rgba(0,0,0,0)",
     plot_bgcolor="rgba(0,0,0,0)",
-    font=dict(color="#E6E8EB", family="Inter"),
+    font=dict(color="#E6E8EB", family="IBM Plex Sans"),
     title_font=dict(color="#F1F3F5", size=18),
     showlegend=False,
     yaxis=dict(range=[0, 20], title="Average Grade (/20)"),
@@ -123,7 +122,7 @@ fig.update_layout(
     template="plotly_dark",
     paper_bgcolor="rgba(0,0,0,0)",
     plot_bgcolor="rgba(0,0,0,0)",
-    font=dict(color="#E6E8EB", family="Inter"),
+    font=dict(color="#E6E8EB", family="IBM Plex Sans"),
     title_font=dict(color="#F1F3F5", size=18),
     margin=dict(l=20, r=20, t=60, b=20)
 )
