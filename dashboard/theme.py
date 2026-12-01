@@ -268,6 +268,32 @@ def to_css():
         background: transparent;
     }
 
+    [data-testid="stMetric"], .colbo-card {
+        transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    [data-testid="stMetric"]:hover, .colbo-card:hover {
+        border-color: rgba(127,168,138,0.55);
+        transform: translateY(-2px);
+    }
+
+    .colbo-hero {
+        border-left: 3px solid #7FA88A;
+    }
+
+    .main .block-container {
+        animation: page-in 0.3s ease-out;
+    }
+
+    @keyframes page-in {
+        from { opacity: 0; transform: translateY(6px); }
+        to { opacity: 1; transform: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        * { animation: none !important; transition: none !important; }
+    }
+
     @media(max-width: 900px) {
         .main .block-container {
             padding: 1rem;
