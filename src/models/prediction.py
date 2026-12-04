@@ -19,6 +19,19 @@ DEFAULT_CLASSIFICATION_MODEL_DIR = (
 VALID_SUBJECTS = ["Mathematics", "Portuguese"]
 VALID_MODES = ["early", "later"]
 
+# Final grades in this dataset are on a 0 to 20 scale.
+MIN_GRADE = 0.0
+MAX_GRADE = 20.0
+
+
+def clip_grade(grade):
+    """Keep a predicted grade inside the real 0 to 20 grading scale.
+
+    A regression model can predict a value slightly below 0 or above 20,
+    which no student can actually score.
+    """
+    return min(max(float(grade), MIN_GRADE), MAX_GRADE)
+
 
 def _validate_inputs(student_data, subject, mode):
     if subject not in VALID_SUBJECTS:
