@@ -103,7 +103,7 @@ def predict_final_grade(student_data, subject, mode, model_dir=None):
         model_dir: Optional directory containing saved models.
 
     Returns:
-        Predicted final grade as a float.
+        Predicted final grade as a float, kept between 0 and 20.
     """
 
     _validate_inputs(student_data, subject, mode)
@@ -118,7 +118,7 @@ def predict_final_grade(student_data, subject, mode, model_dir=None):
 
     processed_input = _prepare_input(student_data, mode, preprocessor)
 
-    prediction = float(model.predict(processed_input)[0])
+    prediction = clip_grade(model.predict(processed_input)[0])
 
     return prediction
 
