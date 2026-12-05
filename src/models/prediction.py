@@ -92,6 +92,27 @@ def _prepare_input(student_data, mode, preprocessor):
     return preprocessor.transform(engineered_df)
 
 
+PASS_GRADE = 10.0
+
+
+def grade_band(grade):
+    """Describe a 0 to 20 grade in plain words.
+
+    Below 10 is "Fail" (the same line predict_at_risk uses), 10 to under 14
+    is "Pass", 14 to under 17 is "Good" and 17 or more is "Excellent".
+    """
+    grade = float(grade)
+    if not MIN_GRADE <= grade <= MAX_GRADE:
+        raise ValueError("Grade must be between 0 and 20.")
+    if grade < PASS_GRADE:
+        return "Fail"
+    if grade < 14:
+        return "Pass"
+    if grade < 17:
+        return "Good"
+    return "Excellent"
+
+
 def predict_final_grade(student_data, subject, mode, model_dir=None):
     """
     Predict a student's final grade using a saved regression model.
