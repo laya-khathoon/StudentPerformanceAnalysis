@@ -113,6 +113,27 @@ def grade_band(grade):
     return "Excellent"
 
 
+LOW_RISK_BELOW = 0.33
+HIGH_RISK_FROM = 0.66
+
+
+def risk_band(probability):
+    """Describe an at-risk probability in plain words.
+
+    Below 33% is "Low", 33% up to 66% is "Medium" and 66% or more is "High".
+    These are display bands only; predict_at_risk still returns the model's
+    own 0 or 1 flag.
+    """
+    probability = float(probability)
+    if not 0 <= probability <= 1:
+        raise ValueError("Probability must be between 0 and 1.")
+    if probability < LOW_RISK_BELOW:
+        return "Low"
+    if probability < HIGH_RISK_FROM:
+        return "Medium"
+    return "High"
+
+
 def predict_final_grade(student_data, subject, mode, model_dir=None):
     """
     Predict a student's final grade using a saved regression model.
