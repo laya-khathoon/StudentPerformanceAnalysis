@@ -113,6 +113,17 @@ def grade_band(grade):
     return "Excellent"
 
 
+def points_from_pass(grade):
+    """Return how many points a 0 to 20 grade is above (+) or below (-) the pass mark.
+
+    The pass mark is PASS_GRADE (10). A grade of 12.5 is +2.5; a grade of 7 is -3.
+    """
+    grade = float(grade)
+    if not MIN_GRADE <= grade <= MAX_GRADE:
+        raise ValueError("Grade must be between 0 and 20.")
+    return round(grade - PASS_GRADE, 2)
+
+
 LOW_RISK_BELOW = 0.33
 HIGH_RISK_FROM = 0.66
 
