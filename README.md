@@ -23,6 +23,7 @@ The dashboard makes predictions through the shared prediction module
 - `predict_at_risk` - classification at-risk flag and probability 
 - `grade_band` - turns a 0 to 20 grade into Fail, Pass, Good or Excellent 
 - `risk_band` - turns an at-risk probability into Low (under 33%), Medium or High (66% or more) 
+- `points_from_pass` - how many points a 0 to 20 grade is above (+) or below (-) the pass mark of 10 
 
 The Performance Prediction page derives its pass/fail message from the 
 regression estimate, while the Risk Analysis page uses the dedicated 
