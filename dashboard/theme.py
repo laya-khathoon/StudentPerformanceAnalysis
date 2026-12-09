@@ -304,6 +304,32 @@ def to_css():
             padding: 2rem;
         }
     }
+
+    /* Keyboard focus stays visible on every control, not just text fields. */
+    [data-testid="stAppViewContainer"] :focus-visible {
+        outline: 2px solid var(--accent) !important;
+        outline-offset: 2px;
+    }
+
+    /* The page still works with animations turned off. */
+    @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+            animation-duration: 0.001ms !important;
+            transition-duration: 0.001ms !important;
+        }
+    }
+
+    /* Wide tables get their own scroll area instead of squeezing the page. */
+    [data-testid="stDataFrame"], [data-testid="stTable"] {
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        overflow: auto;
+    }
+
+    /* Captions and help text were hard to read on the dark page. */
+    [data-testid="stCaptionContainer"], .stCaption, small {
+        color: #C3CBD4 !important;
+    }
     """
 
 def apply_theme():
