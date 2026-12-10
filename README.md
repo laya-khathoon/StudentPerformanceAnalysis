@@ -104,7 +104,7 @@ python -m src.models.generate_evaluation
 # 4. Open the dashboard
 streamlit run dashboard/app.py
 
-# 5. Run the tests (44 tests)
+# 5. Run the tests (108 tests)
 pytest
 ```
  
