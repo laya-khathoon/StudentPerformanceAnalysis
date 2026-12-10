@@ -115,10 +115,14 @@ src/
   data/           dataset loading and preprocessing
   features/       feature engineering (early / later modes)
   models/         training, evaluation and the shared prediction module
+  analysis/       class statistics such as percentile rank and class summary
   explainability/ SHAP analysis
-dashboard/        Streamlit app (6 pages)
-tests/            pytest suite
-reports/          metrics CSVs and figures
+  utils/          shared helpers
+dashboard/        Streamlit app (6 pages) and its theme
+notebooks/        exploration notebooks
+tests/            pytest suite (24 files, 108 tests)
+reports/          metrics CSVs and generated figures
+DASHBOARD.md      what each dashboard page shows and how to read it
 ```
  
 ## A note on responsible use 
