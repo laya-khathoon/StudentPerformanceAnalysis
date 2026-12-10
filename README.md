@@ -101,7 +101,7 @@ python -m src.models.train_classification
 # 3. Generate the evaluation charts (writes reports/figures/)
 python -m src.models.generate_evaluation
 
-# 4. Open the dashboard
+# 4. Open the dashboard (page guide: DASHBOARD.md)
 streamlit run dashboard/app.py
 
 # 5. Run the tests (108 tests)
