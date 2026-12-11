@@ -1,4 +1,5 @@
-﻿from html import escape
+from __future__ import annotations
+from html import escape
 import streamlit as st
 
 THEME = {
@@ -16,7 +17,7 @@ THEME = {
     "accent": "#7FA88A",
 }
 
-def to_css():
+def to_css() -> str:
     return """
     @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap');
 
@@ -332,10 +333,11 @@ def to_css():
     }
     """
 
-def apply_theme():
+def apply_theme() -> None:
     st.markdown(f"<style>{to_css()}</style>", unsafe_allow_html=True)
 
-def render_hero(title, subtitle="", eyebrow="STUDENT PERFORMANCE EXPLORER"):
+def render_hero(title: str, subtitle: str = "",
+                eyebrow: str = "STUDENT PERFORMANCE EXPLORER") -> None:
     st.markdown(
         f"""
         <section class="colbo-hero">
@@ -346,7 +348,8 @@ def render_hero(title, subtitle="", eyebrow="STUDENT PERFORMANCE EXPLORER"):
         unsafe_allow_html=True
     )
 
-def render_glass_card(title, description="", label="ACADEMIC WORKSPACE"):
+def render_glass_card(title: str, description: str = "",
+                      label: str = "ACADEMIC WORKSPACE") -> None:
     st.markdown(
         f"""
         <section class="colbo-card">
