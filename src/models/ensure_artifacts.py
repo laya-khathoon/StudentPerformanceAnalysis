@@ -7,6 +7,8 @@ dataset is downloaded and the training scripts are run. Everything is
 idempotent - if the files already exist, nothing happens.
 """
 
+from __future__ import annotations
+
 from pathlib import Path
 import subprocess
 import sys
@@ -33,11 +35,11 @@ MODES = ["early", "later"]
 SUFFIXES = ["best_model.joblib", "preprocessor.joblib"]
 
 
-def _data_missing():
+def _data_missing() -> bool:
     return any(not (DATA_DIR / name).exists() for name in DATA_FILES)
 
 
-def _models_missing():
+def _models_missing() -> bool:
     for directory in MODEL_DIRS:
         for subject in SUBJECTS:
             for mode in MODES:
@@ -48,7 +50,7 @@ def _models_missing():
     return False
 
 
-def _download_data():
+def _download_data() -> None:
     DATA_DIR.mkdir(parents=True, exist_ok=True)
     zip_path = DATA_DIR / "student.zip"
     print("Downloading Student Performance dataset from UCI...")
@@ -59,7 +61,7 @@ def _download_data():
     zip_path.unlink()
 
 
-def _train_models():
+def _train_models() -> None:
     for module in (
         "src.models.train_regression",
         "src.models.train_classification",
@@ -72,7 +74,7 @@ def _train_models():
         )
 
 
-def ensure_artifacts():
+def ensure_artifacts() -> None:
     """Download the dataset and train models if they are missing."""
     if _data_missing():
         _download_data()
@@ -80,7 +82,7 @@ def ensure_artifacts():
         _train_models()
 
 
-def ensure_data():
+def ensure_data() -> None:
     """Download the dataset if it is missing."""
     if _data_missing():
         _download_data()
