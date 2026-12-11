@@ -104,7 +104,7 @@ python -m src.models.generate_evaluation
 # 4. Open the dashboard (page guide: DASHBOARD.md)
 streamlit run dashboard/app.py
 
-# 5. Run the tests (108 tests)
+# 5. Run the tests (143 tests)
 pytest
 ```
  
@@ -120,7 +120,7 @@ src/
   utils/          shared helpers
 dashboard/        Streamlit app (6 pages) and its theme
 notebooks/        exploration notebooks
-tests/            pytest suite (24 files, 108 tests)
+tests/            pytest suite (25 files, 143 tests)
 reports/          metrics CSVs and generated figures
 DASHBOARD.md      what each dashboard page shows and how to read it
 ```
