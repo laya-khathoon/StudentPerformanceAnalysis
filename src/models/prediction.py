@@ -3,6 +3,13 @@ from pathlib import Path
 import joblib
 import pandas as pd
 
+from src.analysis.class_stats import (
+    EXCELLENT_GRADE,
+    GOOD_GRADE,
+    MAX_GRADE,
+    MIN_GRADE,
+    PASS_GRADE,
+)
 from src.features.feature_engineering import create_features
 
 
@@ -19,9 +26,8 @@ DEFAULT_CLASSIFICATION_MODEL_DIR = (
 VALID_SUBJECTS = ["Mathematics", "Portuguese"]
 VALID_MODES = ["early", "later"]
 
-# Final grades in this dataset are on a 0 to 20 scale.
-MIN_GRADE = 0.0
-MAX_GRADE = 20.0
+# The grade scale and the band lines live in src/analysis/class_stats.py, so
+# the dashboard, the band helper and the class statistics cannot drift apart.
 
 
 def clip_grade(grade):
@@ -92,9 +98,6 @@ def _prepare_input(student_data, mode, preprocessor):
     return preprocessor.transform(engineered_df)
 
 
-PASS_GRADE = 10.0
-
-
 def grade_band(grade):
     """Describe a 0 to 20 grade in plain words.
 
@@ -106,9 +109,9 @@ def grade_band(grade):
         raise ValueError("Grade must be between 0 and 20.")
     if grade < PASS_GRADE:
         return "Fail"
-    if grade < 14:
+    if grade < GOOD_GRADE:
         return "Pass"
-    if grade < 17:
+    if grade < EXCELLENT_GRADE:
         return "Good"
     return "Excellent"
 

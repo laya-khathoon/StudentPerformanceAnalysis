@@ -8,6 +8,8 @@ predicts; the model files stay untouched.
 MIN_GRADE = 0.0
 MAX_GRADE = 20.0
 PASS_GRADE = 10.0
+GOOD_GRADE = 14.0
+EXCELLENT_GRADE = 17.0
 
 
 def _as_grade(value):
