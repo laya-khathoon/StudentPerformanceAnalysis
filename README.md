@@ -26,6 +26,7 @@ The dashboard makes predictions through the shared prediction module
 - `points_from_pass` - how many points a 0 to 20 grade is above (+) or below (-) the pass mark of 10 
 - `percentile_rank` (in `src/analysis/class_stats.py`) - the share of the class at or below one grade, as a percentage
 - `class_summary` (same file) - count, mean, median, highest, lowest and pass rate for a list of grades 
+- `grade_distribution` (same file) - how many students sit in each band (Fail, Pass, Good, Excellent), as counts and as percentages 
 
 The Performance Prediction page derives its pass/fail message from the 
 regression estimate, while the Risk Analysis page uses the dedicated 
@@ -104,7 +105,7 @@ python -m src.models.generate_evaluation
 # 4. Open the dashboard (page guide: DASHBOARD.md)
 streamlit run dashboard/app.py
 
-# 5. Run the tests (143 tests)
+# 5. Run the tests (152 tests)
 pytest
 ```
  
@@ -120,7 +121,7 @@ src/
   utils/          shared helpers
 dashboard/        Streamlit app (6 pages) and its theme
 notebooks/        exploration notebooks
-tests/            pytest suite (25 files, 143 tests)
+tests/            pytest suite (26 files, 152 tests)
 reports/          metrics CSVs and generated figures
 DASHBOARD.md      what each dashboard page shows and how to read it
 ```
@@ -131,3 +132,14 @@ The early mode leans on sensitive background attributes (family
 situation, parents' education, alcohol use) to label students "at risk". 
 This is a learning project on a public research dataset. Its predictions 
 must never be used to judge or make decisions about real students. 
+
+## Pinned versions
+
+`requirements.txt` pins pandas, numpy, scikit-learn, xgboost, shap,
+matplotlib, plotly, joblib and pytest to the versions the suite last ran with
+(152 tests, 2026-12-13). Streamlit keeps a range because the dashboard is
+exercised on the live Streamlit app rather than in the offline suite.
+
+The grade scale (0 to 20) and the band lines (10, 14, 17) live once, in
+`src/analysis/class_stats.py`. `src/models/prediction.py` imports them, so the
+at-risk flag, `grade_band` and the class statistics cannot drift apart.
