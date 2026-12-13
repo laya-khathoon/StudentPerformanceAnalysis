@@ -4,11 +4,10 @@ import joblib
 import pandas as pd
 
 from src.analysis.class_stats import (
-    EXCELLENT_GRADE,
-    GOOD_GRADE,
     MAX_GRADE,
     MIN_GRADE,
     PASS_GRADE,
+    band_for_grade,
 )
 from src.features.feature_engineering import create_features
 
@@ -104,16 +103,7 @@ def grade_band(grade):
     Below 10 is "Fail" (the same line predict_at_risk uses), 10 to under 14
     is "Pass", 14 to under 17 is "Good" and 17 or more is "Excellent".
     """
-    grade = float(grade)
-    if not MIN_GRADE <= grade <= MAX_GRADE:
-        raise ValueError("Grade must be between 0 and 20.")
-    if grade < PASS_GRADE:
-        return "Fail"
-    if grade < GOOD_GRADE:
-        return "Pass"
-    if grade < EXCELLENT_GRADE:
-        return "Good"
-    return "Excellent"
+    return band_for_grade(grade)
 
 
 def points_from_pass(grade):

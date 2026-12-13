@@ -63,3 +63,40 @@ def class_summary(grades):
         "lowest": min(values),
         "pass_rate": round(100.0 * passed / count, 1),
     }
+
+
+GRADE_BANDS = ("Fail", "Pass", "Good", "Excellent")
+
+
+def band_for_grade(grade):
+    """Return the band name for one checked grade.
+
+    The lines are the same ones `grade_band` in src/models/prediction.py
+    describes: below 10 is Fail, 10 to under 14 is Pass, 14 to under 17 is
+    Good, and 17 or more is Excellent.
+    """
+    value = _as_grade(grade)
+    if value < PASS_GRADE:
+        return "Fail"
+    if value < GOOD_GRADE:
+        return "Pass"
+    if value < EXCELLENT_GRADE:
+        return "Good"
+    return "Excellent"
+
+
+def grade_distribution(grades):
+    """Count and share of each grade band across the class.
+
+    Returns {"counts": {...}, "shares": {...}} keyed by GRADE_BANDS. A band
+    nobody is in still appears, with 0 and 0.0, so a table built from this
+    keeps the same four rows for every class. Shares are percentages rounded
+    to one decimal place.
+    """
+    values = _as_grades(grades)
+    counts = {band: 0 for band in GRADE_BANDS}
+    for value in values:
+        counts[band_for_grade(value)] += 1
+    total = len(values)
+    shares = {band: round(100.0 * counts[band] / total, 1) for band in GRADE_BANDS}
+    return {"counts": counts, "shares": shares}
