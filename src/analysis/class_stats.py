@@ -100,3 +100,38 @@ def grade_distribution(grades):
     total = len(values)
     shares = {band: round(100.0 * counts[band] / total, 1) for band in GRADE_BANDS}
     return {"counts": counts, "shares": shares}
+
+
+def at_risk_grades(grades, pass_mark=PASS_GRADE):
+    """Return the grades below the pass mark, lowest first.
+
+    This is the "who needs help" list for the dashboard: the same pass line
+    `class_summary` and `band_for_grade` use, unless a different mark is
+    passed in. A class where nobody is below the line gives an empty list.
+    """
+    values = _as_grades(grades)
+    mark = _as_grade(pass_mark)
+    return sorted(value for value in values if value < mark)
+
+
+def grade_spread(grades):
+    """How wide the class is: the range and the sample standard deviation.
+
+    The range is the highest grade minus the lowest. The standard deviation
+    uses n-1 in the divisor, so it says how far a typical student sits from
+    the class mean; one grade on its own has a spread of 0.0 rather than an
+    error, because there is nothing to compare it with. Both numbers are
+    rounded to two decimal places.
+    """
+    values = _as_grades(grades)
+    count = len(values)
+    mean = sum(values) / count
+    if count == 1:
+        deviation = 0.0
+    else:
+        variance = sum((value - mean) ** 2 for value in values) / (count - 1)
+        deviation = variance ** 0.5
+    return {
+        "range": round(max(values) - min(values), 2),
+        "stdev": round(deviation, 2),
+    }
