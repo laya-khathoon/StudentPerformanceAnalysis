@@ -135,3 +135,17 @@ def grade_spread(grades):
         "range": round(max(values) - min(values), 2),
         "stdev": round(deviation, 2),
     }
+
+
+def pass_rate(grades, pass_mark=PASS_GRADE):
+    """Share of the class at or above the pass mark, as a percentage.
+
+    The headline number for a class: 30 of 40 students at 10 or more is 75.0.
+    The pass line is the same one `class_summary` and `at_risk_grades` use,
+    unless a different mark is passed in. The result is rounded to one decimal
+    place, so two runs on the same class always print the same number.
+    """
+    values = _as_grades(grades)
+    mark = _as_grade(pass_mark)
+    passed = sum(1 for value in values if value >= mark)
+    return round(passed * 100.0 / len(values), 1)
