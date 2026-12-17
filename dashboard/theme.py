@@ -68,6 +68,21 @@ def to_css() -> str:
         font-family: 'IBM Plex Sans', sans-serif !important;
         font-weight: 600 !important;
         letter-spacing: -0.02em;
+        text-wrap: balance;
+    }
+
+    [data-testid="stMetricValue"] {
+        font-variant-numeric: tabular-nums;
+        letter-spacing: -0.01em;
+    }
+
+    ::selection {
+        background: rgba(127,168,138,0.35);
+        color: #F1F3F5;
+    }
+
+    a {
+        text-underline-offset: 2px;
     }
 
     p, li, label, span,
