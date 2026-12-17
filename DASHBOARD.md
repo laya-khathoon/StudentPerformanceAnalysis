@@ -45,3 +45,13 @@ Every task runs in two modes:
 
 The mode matters: later-mode models are far more reliable (see the results
 tables in the README).
+
+
+## The class headline
+
+`pass_rate(grades)` in `src/analysis/class_stats.py` is the one number a
+teacher reads first: the share of the class at or above the pass mark, as a
+percentage with one decimal. It uses the same pass line as `class_summary` and
+`at_risk_grades` (10 out of 20 unless another mark is passed in), so the
+headline, the band counts and the help list can never disagree about who
+passed.
