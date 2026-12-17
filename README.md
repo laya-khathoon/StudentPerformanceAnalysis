@@ -107,7 +107,7 @@ python -m src.models.generate_evaluation
 # 4. Open the dashboard (page guide: DASHBOARD.md)
 streamlit run dashboard/app.py
 
-# 5. Run the tests (163 tests)
+# 5. Run the tests (173 tests)
 pytest
 ```
  
@@ -123,7 +123,7 @@ src/
   utils/          shared helpers
 dashboard/        Streamlit app (6 pages) and its theme
 notebooks/        exploration notebooks
-tests/            pytest suite (29 files, 163 tests)
+tests/            pytest suite (30 files, 173 tests)
 reports/          metrics CSVs and generated figures
 DASHBOARD.md      what each dashboard page shows and how to read it
 ```
@@ -139,7 +139,7 @@ must never be used to judge or make decisions about real students.
 
 `requirements.txt` pins pandas, numpy, scikit-learn, xgboost, shap,
 matplotlib, plotly, joblib and pytest to the versions the suite last ran with
-(163 tests, 2026-12-14). Streamlit keeps a range because the dashboard is
+(173 tests, 2026-12-17). Streamlit keeps a range because the dashboard is
 exercised on the live Streamlit app rather than in the offline suite.
 
 The grade scale (0 to 20) and the band lines (10, 14, 17) live once, in
