@@ -85,6 +85,32 @@ def band_for_grade(grade):
     return "Excellent"
 
 
+NEXT_BAND = {"Fail": "Pass", "Pass": "Good", "Good": "Excellent"}
+
+
+def points_to_next_band(grade):
+    """How far one grade is from the next band up.
+
+    The dashboard can tell a student "2.0 more points for Good" instead of only
+    naming the band they are in. Returns the band, the band above it and the
+    points needed, rounded to one decimal place. Excellent is the top band, so
+    it has no next band and needs nothing: `next_band` is None and
+    `points_needed` is 0.0.
+    """
+    value = _as_grade(grade)
+    band = band_for_grade(value)
+    next_band = NEXT_BAND.get(band)
+    if next_band is None:
+        return {"band": band, "next_band": None, "points_needed": 0.0}
+    lines = {"Pass": PASS_GRADE, "Good": GOOD_GRADE, "Excellent": EXCELLENT_GRADE}
+    needed = max(0.0, lines[next_band] - value)
+    return {
+        "band": band,
+        "next_band": next_band,
+        "points_needed": round(needed, 1),
+    }
+
+
 def grade_distribution(grades):
     """Count and share of each grade band across the class.
 
