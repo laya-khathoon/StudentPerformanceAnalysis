@@ -15,6 +15,7 @@ if str(DASHBOARD_DIR) not in sys.path:
     sys.path.insert(0, str(DASHBOARD_DIR))
 
 from theme import apply_theme, render_hero
+from src.analysis.class_stats import points_to_next_band
 from src.models.prediction import predict_final_grade
 
 
@@ -186,6 +187,20 @@ if submitted:
                     "The predicted grade is below the passing "
                     "threshold. Additional academic support "
                     "may be beneficial."
+                )
+
+            step = points_to_next_band(prediction)
+
+            if step["next_band"] is None:
+                st.caption(
+                    "This estimate is already in the top band "
+                    "(Excellent, 17 or more)."
+                )
+            else:
+                st.caption(
+                    f"Estimated band: {step['band']}. "
+                    f"{step['points_needed']:.1f} more points would "
+                    f"reach {step['next_band']}."
                 )
 
         st.caption(
