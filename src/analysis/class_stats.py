@@ -5,6 +5,8 @@ class, and what the class looks like as a whole. Nothing here trains or
 predicts; the model files stay untouched.
 """
 
+import math
+
 MIN_GRADE = 0.0
 MAX_GRADE = 20.0
 PASS_GRADE = 10.0
@@ -175,3 +177,35 @@ def pass_rate(grades, pass_mark=PASS_GRADE):
     mark = _as_grade(pass_mark)
     passed = sum(1 for value in values if value >= mark)
     return round(passed * 100.0 / len(values), 1)
+
+
+def students_needed_for_target(grades, target_percent):
+    """How many more students must pass to reach a target pass rate.
+
+    A teacher asking "what does 80% take?" gets a countable answer instead of
+    a guess. The current pass rate and the target are both percentages rounded
+    to one decimal place. `passes_needed` is how many students in total must be
+    at or above the pass mark for that target, and `students_needed` is how
+    many more than now, which is zero once the target is met.
+    """
+    values = _as_grades(grades)
+    try:
+        target = float(target_percent)
+    except (TypeError, ValueError):
+        raise ValueError(
+            f"Target must be a number, got {target_percent!r}.") from None
+    if not 0.0 <= target <= 100.0:
+        raise ValueError("Target must be between 0 and 100 percent.")
+
+    count = len(values)
+    mark = PASS_GRADE
+    passed = sum(1 for value in values if value >= mark)
+    current = round(passed * 100.0 / count, 1)
+
+    needed_passes = min(count, math.ceil(target * count / 100.0 - 1e-9))
+    return {
+        "pass_rate": current,
+        "target": round(target, 1),
+        "passes_needed": needed_passes,
+        "students_needed": max(0, needed_passes - passed),
+    }
