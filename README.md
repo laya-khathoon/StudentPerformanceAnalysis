@@ -29,6 +29,7 @@ The dashboard makes predictions through the shared prediction module
 - `grade_distribution` (same file) - how many students sit in each band (Fail, Pass, Good, Excellent), as counts and as percentages 
 - `at_risk_grades` (same file) - the grades below the pass mark, lowest first, so the dashboard can list who needs help 
 - `grade_spread` (same file) - how wide the class is: the range and the sample standard deviation 
+- `students_needed_for_target` (same file) - what a target pass rate takes: how many students in total must pass, and how many more than now 
 
 The Performance Prediction page derives its pass/fail message from the 
 regression estimate, while the Risk Analysis page uses the dedicated 
