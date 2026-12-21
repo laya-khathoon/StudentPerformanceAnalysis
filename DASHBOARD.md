@@ -47,6 +47,15 @@ The mode matters: later-mode models are far more reliable (see the results
 tables in the README).
 
 
+## What a target pass rate takes
+
+`students_needed_for_target(grades, target_percent)` turns "can this class
+reach 80%?" into a count: the pass rate now, the number of students in total
+who must be at or above the pass mark, and how many more than today. It uses
+the same pass line as `pass_rate`, so the two numbers can be shown side by
+side without disagreeing. A target already met answers zero, and a target
+outside 0 to 100 is refused rather than silently clamped.
+
 ## The class headline
 
 `pass_rate(grades)` in `src/analysis/class_stats.py` is the one number a
